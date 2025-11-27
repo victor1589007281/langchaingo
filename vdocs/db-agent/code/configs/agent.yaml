@@ -1,0 +1,26 @@
+# Agent 配置文件
+
+server:
+  host: "0.0.0.0"
+  port: 8081
+
+llm:
+  provider: "ollama"
+  model: "qwen2.5:7b-instruct"
+  base_url: "http://localhost:11434"
+  temperature: 0.3
+  max_tokens: 2000
+
+mcp:
+  url: "http://localhost:8080/mcp"
+  token: ""  # 如果MCP Server开启认证，请设置token
+
+knowledge:
+  enabled: false  # 知识库功能（可选）
+  chroma_path: "./data/chroma"
+  collection: "mysql_knowledge"
+
+agent:
+  max_steps: 10
+  timeout: "60s"
+

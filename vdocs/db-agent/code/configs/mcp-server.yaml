@@ -1,0 +1,40 @@
+# MCP Server 配置文件
+
+server:
+  host: "0.0.0.0"
+  port: 8080
+  mode: "http"
+
+mysql:
+  host: "localhost"
+  port: 3306
+  user: "root"
+  password: ""  # 请设置为实际密码或使用环境变量
+  database: "test"
+  max_open_conns: 10
+  max_idle_conns: 5
+
+auth:
+  enabled: false  # 开发环境可关闭
+  type: "token"
+  users:
+    "admin-token-xxx": "admin"
+    "dba-token-xxx": "dba"
+    "dev-token-xxx": "developer"
+    "readonly-token-xxx": "readonly"
+
+audit:
+  enabled: true
+  storage_type: "file"
+  file_path: "./logs/audit.log"
+  retention_days: 30
+
+security:
+  dangerous_ops:
+    block_drop: true
+    block_truncate: true
+    require_where: true
+  query_limits:
+    max_rows: 10000
+    max_timeout: 30
+
